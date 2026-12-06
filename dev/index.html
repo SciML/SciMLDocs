@@ -3,7 +3,7 @@
   [0bf59076] AdvancedHMC v0.8.8
 ⌃ [336ed68f] CSV v0.10.17
 ⌃ [052768ef] CUDA v6.4.2
-  [b0b7db55] ComponentArrays v0.15.50
+  [b0b7db55] ComponentArrays v0.15.51
   [2445eb08] DataDrivenDiffEq v1.16.3
   [5b588203] DataDrivenSparse v0.2.3
   [a93c6f00] DataFrames v1.8.3
@@ -65,9 +65,9 @@ Build Info:
   Official https://julialang.org/ release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 128 × AMD EPYC 9354 32-Core Processor
+  CPU: 40 × Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz
   WORD_SIZE: 64
-  LLVM: libLLVM-16.0.6 (ORCJIT, znver4)
+  LLVM: libLLVM-16.0.6 (ORCJIT, skylake-avx512)
 Threads: 1 default, 0 interactive, 1 GC (on 8 virtual cores)
 Environment:
   JULIA_CPU_THREADS = 8
@@ -112,7 +112,7 @@ Environment:
 ⌅ [9e67e8f6] CUPTI v6.4.2
   [49dc2e85] Calculus v0.5.2
   [082447d4] ChainRules v1.74.15
-  [d360d2e6] ChainRulesCore v1.26.9
+  [d360d2e6] ChainRulesCore v1.26.10
   [aaaa29a8] Clustering v0.15.8
   [da1fd8a2] CodeTracking v3.0.2
   [523fee87] CodecBzip2 v0.8.5
@@ -127,7 +127,7 @@ Environment:
   [f70d9fcc] CommonWorldInvalidations v1.2.2
   [34da2185] Compat v4.18.1
   [9db33cc3] CompilerCaching v0.6.1
-  [b0b7db55] ComponentArrays v0.15.50
+  [b0b7db55] ComponentArrays v0.15.51
   [b152e2b5] CompositeTypes v0.1.4
   [a33af91c] CompositionsBase v0.1.2
   [2569d6c7] ConcreteStructs v0.2.8
@@ -146,7 +146,7 @@ Environment:
   [864edb3b] DataStructures v0.19.7
   [e2d170a0] DataValueInterfaces v1.0.0
   [8bb1440f] DelimitedFiles v1.9.1
-  [2b5f629d] DiffEqBase v7.22.1
+  [2b5f629d] DiffEqBase v7.23.0
   [459566f4] DiffEqCallbacks v4.20.0
   [071ae1c0] DiffEqGPU v3.21.6
   [77a26b50] DiffEqNoiseProcess v5.36.5
@@ -342,7 +342,7 @@ Environment:
   [33c8b6b6] ProgressLogging v0.1.6
 ⌅ [92933f4c] ProgressMeter v1.11.0
   [43287f4e] PtrArrays v1.4.0
-  [0c0d3e7f] PureKLU v1.6.0
+  [0c0d3e7f] PureKLU v1.7.0
   [1fd47b50] QuadGK v2.11.3
 ⌅ [8a4e6c94] QuasiMonteCarlo v0.4.5
   [74087812] Random123 v1.7.1
@@ -355,7 +355,7 @@ Environment:
   [c1ae055f] RealDot v0.1.0
 ⌅ [3cdcf5f2] RecipesBase v1.3.4
   [01d81517] RecipesPipeline v0.6.12
-  [731186ca] RecursiveArrayTools v4.5.6
+  [731186ca] RecursiveArrayTools v4.5.7
   [189a3867] Reexport v1.2.2
   [2792f1a3] RegistryInstances v0.1.0
   [05181044] RelocatableFolders v1.0.1
@@ -373,7 +373,7 @@ Environment:
   [afe9f18d] SciMLExpectations v2.11.2
   [19f34311] SciMLJacobianOperators v0.1.20
   [a6db7da4] SciMLLogging v2.1.0
-  [c0aeaf25] SciMLOperators v1.30.4
+  [c0aeaf25] SciMLOperators v1.30.5
   [431bcebd] SciMLPublic v1.3.0
   [1ed8b502] SciMLSensitivity v7.119.14
   [53ae85a6] SciMLStructures v1.10.6
@@ -424,7 +424,7 @@ Environment:
   [09ab397b] StructArrays v0.7.4
   [53d494c1] StructIO v0.3.1
   [2efcf032] SymbolicIndexingInterface v0.3.56
-  [19f23fe9] SymbolicLimits v1.2.2
+  [19f23fe9] SymbolicLimits v1.2.3
 ⌃ [8254be44] SymbolicRegression v2.3.0
   [d1185830] SymbolicUtils v4.56.4
   [0c5d862f] Symbolics v7.51.0
@@ -496,7 +496,7 @@ Environment:
   [88015f11] LERC_jll v4.3.0+0
   [dad2f222] LLVMExtra_jll v0.0.61+0
   [1d63c593] LLVMOpenMP_jll v23.1.1+0
-  [6206cf0b] LMDB_jll v1.0.3+0
+  [6206cf0b] LMDB_jll v1.0.4+0
   [ad6e5548] LibTracyClient_jll v0.13.1+0
 ⌅ [e9f186c6] Libffi_jll v3.4.7+0
   [7e76a0d4] Libglvnd_jll v1.7.1+1
@@ -509,7 +509,7 @@ Environment:
   [079eb43e] NLopt_jll v2.11.0+0
   [ef6e0fe3] NVPTX_LLVM_Backend_jll v23.1.2+3
   [e98f9f5b] NVTX_jll v3.2.2+0
-  [8fca9ca2] NodeJS_22_jll v22.15.0+0
+  [8fca9ca2] NodeJS_22_jll v22.23.0+0
   [e7412a2a] Ogg_jll v1.3.6+0
   [9bd350c2] OpenSSH_jll v10.6.2+0
   [458c3c95] OpenSSL_jll v3.5.10+0
@@ -560,7 +560,7 @@ Environment:
   [8e53e030] libdrm_jll v2.4.134+0
   [2db6ffa8] libevdev_jll v1.13.4+0
   [f638f0a6] libfdk_aac_jll v3.0.0+0
-  [36db933b] libinput_jll v1.28.1+0
+  [36db933b] libinput_jll v1.30.4+0
   [b53b4c65] libpng_jll v1.6.59+1
   [9a156e7d] libva_jll v2.24.1+0
   [f27f6e37] libvorbis_jll v1.3.8+0
@@ -621,4 +621,4 @@ Environment:
   [8e850b90] libblastrampoline_jll v5.11.0+0
   [8e850ede] nghttp2_jll v1.59.0+0
   [3f19e933] p7zip_jll v17.4.0+2
-Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated -m`</code></pre></details><p>You can also download the <a href="https://github.com/SciML/SciMLDocs.jl/tree/gh-pages/v1.7.0/assets/Manifest.toml">manifest</a> file and the <a href="https://github.com/SciML/SciMLDocs.jl/tree/gh-pages/v1.7.0/assets/Project.toml">project</a> file.</p></article><nav class="docs-footer"><a class="docs-footer-nextpage" href="getting_started/getting_started/">Getting Started with Julia&#39;s SciML »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Saturday 5 December 2026 02:06">Saturday 5 December 2026</span>. Using Julia version 1.11.9.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated -m`</code></pre></details><p>You can also download the <a href="https://github.com/SciML/SciMLDocs.jl/tree/gh-pages/v1.7.0/assets/Manifest.toml">manifest</a> file and the <a href="https://github.com/SciML/SciMLDocs.jl/tree/gh-pages/v1.7.0/assets/Project.toml">project</a> file.</p></article><nav class="docs-footer"><a class="docs-footer-nextpage" href="getting_started/getting_started/">Getting Started with Julia&#39;s SciML »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Sunday 6 December 2026 04:38">Sunday 6 December 2026</span>. Using Julia version 1.11.9.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
