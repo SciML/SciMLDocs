@@ -40,7 +40,7 @@
   [43230ef6] OrdinaryDiffEqRosenbrock v2.7.5
   [358294b1] OrdinaryDiffEqStabilizedRK v2.7.1
   [91a5bcdd] Plots v1.41.10
-  [0bca4576] SciMLBase v3.58.0
+  [0bca4576] SciMLBase v3.59.0
   [afe9f18d] SciMLExpectations v2.11.2
   [1ed8b502] SciMLSensitivity v7.119.15
   [53ae85a6] SciMLStructures v1.10.6
@@ -65,15 +65,15 @@ Build Info:
   Official https://julialang.org/ release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 128 × AMD EPYC 9354 32-Core Processor
+  CPU: 40 × Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz
   WORD_SIZE: 64
-  LLVM: libLLVM-16.0.6 (ORCJIT, znver4)
+  LLVM: libLLVM-16.0.6 (ORCJIT, skylake-avx512)
 Threads: 1 default, 0 interactive, 1 GC (on 8 virtual cores)
 Environment:
   JULIA_CPU_THREADS = 8
   JULIA_NUM_PRECOMPILE_TASKS = 2
   JULIA_DEBUG = Documenter</code></pre></details><details><summary>A more complete overview of all dependencies and their versions is also provided.</summary><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Status `~/_work/SciMLDocs/SciMLDocs/docs/Manifest.toml`
-  [47edcb42] ADTypes v1.24.0
+  [47edcb42] ADTypes v1.25.0
   [14f7f29c] AMD v0.5.4
   [a4c015fc] ANSIColoredPrinters v0.0.1
   [621f4979] AbstractFFTs v1.5.0
@@ -241,7 +241,7 @@ Environment:
   [0e77f7df] LazilyInitializedFields v1.3.0
   [21706172] LazyJLLWrappers v1.2.7
   [1d6d02ad] LeftChildRightSiblingTrees v0.3.0
-  [87fe0de2] LineSearch v0.1.20
+  [87fe0de2] LineSearch v0.1.21
   [d3d80556] LineSearches v7.8.2
   [7ed4a6bd] LinearSolve v5.19.1
   [6fdf6af0] LogDensityProblems v2.2.1
@@ -270,7 +270,7 @@ Environment:
   [94925ecb] MethodOfLines v1.7.1
   [e1d29d7a] Missings v1.2.1
   [961ee093] ModelingToolkit v11.48.0
-  [7771a370] ModelingToolkitBase v1.83.1
+  [7771a370] ModelingToolkitBase v1.84.0
   [f162e290] ModelingToolkitNeuralNets v2.8.1
   [6bb917b9] ModelingToolkitTearing v1.20.10
   [4886b29c] MonteCarloIntegration v0.3.3
@@ -312,7 +312,7 @@ Environment:
   [500b13db] OptimizationPolyalgorithms v0.3.12
 ⌅ [bac558e1] OrderedCollections v1.8.2
   [1dea7af3] OrdinaryDiffEq v7.8.1
-  [6ad6398a] OrdinaryDiffEqBDF v2.4.15
+⌃ [6ad6398a] OrdinaryDiffEqBDF v2.4.15
   [bbf590c4] OrdinaryDiffEqCore v4.20.0
   [50262376] OrdinaryDiffEqDefault v2.6.3
   [4302a76b] OrdinaryDiffEqDifferentiation v3.13.1
@@ -355,7 +355,7 @@ Environment:
   [c1ae055f] RealDot v0.1.0
 ⌅ [3cdcf5f2] RecipesBase v1.3.4
   [01d81517] RecipesPipeline v0.6.12
-  [731186ca] RecursiveArrayTools v4.5.7
+  [731186ca] RecursiveArrayTools v4.6.0
   [189a3867] Reexport v1.2.2
   [2792f1a3] RegistryInstances v0.1.0
   [05181044] RelocatableFolders v1.0.1
@@ -369,7 +369,7 @@ Environment:
   [9dfe8606] SCCNonlinearSolve v1.16.0
   [94e857df] SIMDTypes v0.1.0
   [476501e8] SLEEFPirates v0.6.46
-  [0bca4576] SciMLBase v3.58.0
+  [0bca4576] SciMLBase v3.59.0
   [afe9f18d] SciMLExpectations v2.11.2
   [19f34311] SciMLJacobianOperators v0.1.20
   [a6db7da4] SciMLLogging v2.1.0
@@ -530,7 +530,7 @@ Environment:
   [c834827a] Xorg_libSM_jll v1.2.6+0
   [4f6342f7] Xorg_libX11_jll v1.8.14+1
   [0c0b7dd1] Xorg_libXau_jll v1.0.13+0
-  [935fb764] Xorg_libXcursor_jll v1.2.4+0
+  [935fb764] Xorg_libXcursor_jll v1.2.4+1
   [a3789734] Xorg_libXdmcp_jll v1.1.6+0
   [1082639a] Xorg_libXext_jll v1.3.8+0
   [d091e8ba] Xorg_libXfixes_jll v6.0.2+0
@@ -621,4 +621,4 @@ Environment:
   [8e850b90] libblastrampoline_jll v5.11.0+0
   [8e850ede] nghttp2_jll v1.59.0+0
   [3f19e933] p7zip_jll v17.4.0+2
-Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated -m`</code></pre></details><p>You can also download the <a href="https://github.com/SciML/SciMLDocs.jl/tree/gh-pages/v1.7.0/assets/Manifest.toml">manifest</a> file and the <a href="https://github.com/SciML/SciMLDocs.jl/tree/gh-pages/v1.7.0/assets/Project.toml">project</a> file.</p></article><nav class="docs-footer"><a class="docs-footer-nextpage" href="getting_started/getting_started/">Getting Started with Julia&#39;s SciML »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 8 December 2026 02:23">Tuesday 8 December 2026</span>. Using Julia version 1.11.9.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated -m`</code></pre></details><p>You can also download the <a href="https://github.com/SciML/SciMLDocs.jl/tree/gh-pages/v1.7.0/assets/Manifest.toml">manifest</a> file and the <a href="https://github.com/SciML/SciMLDocs.jl/tree/gh-pages/v1.7.0/assets/Project.toml">project</a> file.</p></article><nav class="docs-footer"><a class="docs-footer-nextpage" href="getting_started/getting_started/">Getting Started with Julia&#39;s SciML »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Wednesday 9 December 2026 02:19">Wednesday 9 December 2026</span>. Using Julia version 1.11.9.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
