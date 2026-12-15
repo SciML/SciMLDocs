@@ -53,6 +53,10 @@ jobs:
     name: "Build and Deploy Aggregate Documentation"
     runs-on: [self-hosted, Linux, X64, high-storage]
     timeout-minutes: 2000
+    permissions:
+      contents: read
+      # Needed to request the GitHub OIDC token used to assume the AWS deploy role.
+      id-token: write
     steps:
       - uses: actions/checkout@v7
       - uses: julia-actions/setup-julia@v3
@@ -82,11 +86,17 @@ jobs:
           fi
           export PATH="$HOME/bin:$PATH"
           aws --version
+      # Short-lived credentials via GitHub OIDC federation. The role's trust policy only
+      # accepts tokens for refs/heads/main of this repo. Configured right before the deploy
+      # (not at job start) so the session doesn't expire during the multi-hour build.
+      - name: "Configure AWS credentials"
+        if: github.event_name != 'pull_request'
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: arn:aws:iam::873569884612:role/sciml_docs_uploader
+          aws-region: us-east-1
       - name: "Deploy to S3"
         if: github.event_name != 'pull_request'
         run: |
           export PATH="$HOME/bin:$PATH"
           aws s3 sync --delete --acl=public-read docs/build s3://docs.sciml.ai --cache-control max-age=600
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
