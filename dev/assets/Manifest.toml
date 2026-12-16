@@ -461,9 +461,9 @@ weakdeps = ["SparseArrays"]
 
 [[deps.Clustering]]
 deps = ["Distances", "LinearAlgebra", "NearestNeighbors", "Printf", "Random", "SparseArrays", "Statistics", "StatsBase"]
-git-tree-sha1 = "3e22db924e2945282e70c33b75d4dde8bfa44c94"
+git-tree-sha1 = "fbe15b2ef6c50fe5ddedbf69a1fc811c88da2124"
 uuid = "aaaa29a8-35af-508c-8bc3-b662a17a0fe5"
-version = "0.15.8"
+version = "0.15.9"
 
 [[deps.CodeTracking]]
 deps = ["InteractiveUtils", "REPL", "UUIDs"]
@@ -1394,9 +1394,9 @@ version = "2.29.0"
 
 [[deps.GPUToolbox]]
 deps = ["Random"]
-git-tree-sha1 = "cebc12ae025327d721dbde7e7891c69a0df168a7"
+git-tree-sha1 = "7ea96f40f401ed597c6f58978a813db666403cae"
 uuid = "096a3bc2-3ced-46d0-87f4-dd12716f4bfc"
-version = "3.9.0"
+version = "3.10.0"
 
 [[deps.GR]]
 deps = ["Artifacts", "Base64", "DelimitedFiles", "Downloads", "GR_jll", "JSON", "Libdl", "LinearAlgebra", "Preferences", "Printf", "Qt6Wayland_jll", "Random", "Serialization", "Sockets", "TOML", "Tar", "Test", "p7zip_jll"]
@@ -2566,9 +2566,9 @@ weakdeps = ["RecipesBase"]
 
 [[deps.MonteCarloMeasurements]]
 deps = ["Distributions", "GenericSchur", "LinearAlgebra", "MacroTools", "Random", "SLEEFPirates", "StaticArrays", "Statistics", "StatsBase"]
-git-tree-sha1 = "81a514d9372bee14fe4810b3357544faee1982e3"
+git-tree-sha1 = "3cb1a77fbffa3149123f9016787ab778c003f5ff"
 uuid = "0987c9cc-fe09-11e8-30f0-b96dd679fdca"
-version = "1.5.4"
+version = "1.5.5"
 
     [deps.MonteCarloMeasurements.extensions]
     AccessorsExtraExt = "AccessorsExtra"
@@ -2729,9 +2729,9 @@ version = "1.0.0"
 
 [[deps.NearestNeighbors]]
 deps = ["AbstractTrees", "Distances", "StaticArrays"]
-git-tree-sha1 = "576eb4656529c12e77a46b17c23103dfba9fa570"
+git-tree-sha1 = "9275214d1031c9f13822fae0ea60e2904f0c94fa"
 uuid = "b8a86587-4115-5ab1-83bc-aa920d37bbce"
-version = "0.4.29"
+version = "1.1.0"
 
 [[deps.NetworkOptions]]
 uuid = "ca575930-c2e3-43a9-ace4-1e988b2c1908"
@@ -3191,9 +3191,9 @@ version = "1.5.1"
 
 [[deps.Plots]]
 deps = ["Base64", "Contour", "Dates", "Downloads", "FFMPEG", "GR", "JLFzf", "JSON", "LaTeXStrings", "Latexify", "LinearAlgebra", "Measures", "NaNMath", "Pkg", "PlotThemes", "PlotUtils", "PrecompileTools", "Printf", "REPL", "Random", "RecipesBase", "RecipesPipeline", "Reexport", "RelocatableFolders", "Requires", "Scratch", "Showoff", "SparseArrays", "Statistics", "StatsBase", "TOML", "UUIDs", "UnicodeFun", "Unzip"]
-git-tree-sha1 = "349d120e656ed21af02f039e350ae387a2a0417e"
+git-tree-sha1 = "3182a9ea8ef8d9f8849f1d0bd2f77af43db746e1"
 uuid = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
-version = "1.41.10"
+version = "1.41.11"
 
     [deps.Plots.extensions]
     FileIOExt = "FileIO"
