@@ -75,7 +75,7 @@ discretization = MethodOfLines.MOLFiniteDifference(
     grid_align = MethodOfLines.center_align
 )</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">MethodOfLines.MOLFiniteDifference{MethodOfLines.CenterAlignedGrid}(Dict{Symbolics.Num, Float64}(x =&gt; 0.03125, y =&gt; 0.03125), t, 2, MethodOfLines.UpwindScheme(1), MethodOfLines.CenterAlignedGrid(), true, true, Any[], Base.Pairs{Symbol, Union{}, Tuple{}, @NamedTuple{}}(), Any[])</code></pre><p>Next, we <code>discretize</code> the system. MethodOfLines v1 constructs an array-form <code>DAEProblem</code> for supported time-dependent systems. The <code>fallback = false</code> keyword enforces that array form so this tutorial fails if the PDE is not supported by it:</p><pre><code class="language-julia hljs">prob = MethodOfLines.discretize(pdesys, discretization; fallback = false)
 @assert prob isa SciMLBase.DAEProblem</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">┌ Warning: The system contains interface boundaries, which are not compatible with system transformation. The system will not be transformed. Please post an issue if you need this feature.
-└ @ MethodOfLines ~/.julia/packages/MethodOfLines/KeiBk/src/system_parsing/pde_system_transformation.jl:69</code></pre><p>The symbolic equations operate on whole array slices rather than generating one scalar equation per grid point. For a fixed PDE system, this keeps symbolic compilation independent of the spatial grid size. Discretization, storage, and numerical solution still scale with the number of grid points.</p><h2 id="Solving-the-PDE"><a class="docs-heading-anchor" href="#Solving-the-PDE">Solving the PDE</a><a id="Solving-the-PDE-1"></a><a class="docs-heading-anchor-permalink" href="#Solving-the-PDE" title="Permalink"></a></h2><p>Calling <code>solve</code> without an explicit algorithm lets OrdinaryDiffEq select its default DAE solver and preserves the array-form compilation path:</p><pre><code class="language-julia hljs">sol = ODE.solve(prob; saveat = 0.1);</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">retcode: Success
+└ @ MethodOfLines ~/.julia/packages/MethodOfLines/LOjGR/src/system_parsing/pde_system_transformation.jl:69</code></pre><p>The symbolic equations operate on whole array slices rather than generating one scalar equation per grid point. For a fixed PDE system, this keeps symbolic compilation independent of the spatial grid size. Discretization, storage, and numerical solution still scale with the number of grid points.</p><h2 id="Solving-the-PDE"><a class="docs-heading-anchor" href="#Solving-the-PDE">Solving the PDE</a><a id="Solving-the-PDE-1"></a><a class="docs-heading-anchor-permalink" href="#Solving-the-PDE" title="Permalink"></a></h2><p>Calling <code>solve</code> without an explicit algorithm lets OrdinaryDiffEq select its default DAE solver and preserves the array-form compilation path:</p><pre><code class="language-julia hljs">sol = ODE.solve(prob; saveat = 0.1);</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">retcode: Success
 Interpolation: Dict{Symbolics.Num, Interpolations.GriddedInterpolation{Float64, 3, Array{Float64, 3}, Interpolations.Gridded{Interpolations.Linear{Interpolations.Throw{Interpolations.OnGrid}}}, Tuple{Vector{Float64}, Vector{Float64}, Vector{Float64}}}}
 t: 116-element Vector{Float64}:
   0.0
@@ -172,98 +172,98 @@ solv = sol[v(x, y, t)];</code></pre><pre class="documenter-example-output"><code
  2.02429  2.02429  2.02429  2.02429     2.02429  2.02429  2.02429  2.02429
 
 [:, :, 3] =
- 0.0      2.07964  2.07964  2.07964  …  2.07964  2.07964  2.07964  2.07964
- 2.07964  2.07964  2.07964  2.07964     2.07964  2.07964  2.07964  2.07964
- 2.07964  2.07964  2.07964  2.07964     2.07964  2.07964  2.07964  2.07964
- 2.07964  2.07964  2.07964  2.07964     2.07964  2.07964  2.07964  2.07964
- 2.07964  2.07964  2.07964  2.07964     2.07964  2.07964  2.07964  2.07964
- 2.07964  2.07964  2.07964  2.07964  …  2.07964  2.07964  2.07964  2.07964
- 2.07964  2.07964  2.07964  2.07965     2.07965  2.07964  2.07964  2.07964
- 2.07964  2.07964  2.07965  2.07965     2.07965  2.07965  2.07964  2.07964
+ 0.0      2.07965  2.07965  2.07965  …  2.07965  2.07965  2.07965  2.07965
+ 2.07965  2.07965  2.07965  2.07965     2.07965  2.07965  2.07965  2.07965
+ 2.07965  2.07965  2.07965  2.07965     2.07965  2.07965  2.07965  2.07965
+ 2.07965  2.07965  2.07965  2.07965     2.07965  2.07965  2.07965  2.07965
+ 2.07965  2.07965  2.07965  2.07965     2.07965  2.07965  2.07965  2.07965
+ 2.07965  2.07965  2.07965  2.07965  …  2.07965  2.07965  2.07965  2.07965
+ 2.07965  2.07965  2.07965  2.07965     2.07965  2.07965  2.07965  2.07965
+ 2.07965  2.07965  2.07965  2.07965     2.07965  2.07965  2.07965  2.07965
  2.07965  2.07965  2.07965  2.07965     2.07965  2.07965  2.07965  2.07965
  2.07965  2.07965  2.07965  2.07965     2.07965  2.07965  2.07965  2.07965
  ⋮                                   ⋱           ⋮                 
  2.07965  2.07965  2.07965  2.07965     2.07965  2.07965  2.07965  2.07965
- 2.07964  2.07964  2.07965  2.07965  …  2.07965  2.07965  2.07964  2.07964
- 2.07964  2.07964  2.07964  2.07965     2.07965  2.07964  2.07964  2.07964
- 2.07964  2.07964  2.07964  2.07964     2.07964  2.07964  2.07964  2.07964
- 2.07964  2.07964  2.07964  2.07964     2.07964  2.07964  2.07964  2.07964
- 2.07964  2.07964  2.07964  2.07964     2.07964  2.07964  2.07964  2.07964
- 2.07964  2.07964  2.07964  2.07964  …  2.07964  2.07964  2.07964  2.07964
- 2.07964  2.07964  2.07964  2.07964     2.07964  2.07964  2.07964  2.07964
- 2.07964  2.07964  2.07964  2.07964     2.07964  2.07964  2.07964  2.07964
+ 2.07965  2.07965  2.07965  2.07965  …  2.07965  2.07965  2.07965  2.07965
+ 2.07965  2.07965  2.07965  2.07965     2.07965  2.07965  2.07965  2.07965
+ 2.07965  2.07965  2.07965  2.07965     2.07965  2.07965  2.07965  2.07965
+ 2.07965  2.07965  2.07965  2.07965     2.07965  2.07965  2.07965  2.07965
+ 2.07965  2.07965  2.07965  2.07965     2.07965  2.07965  2.07965  2.07965
+ 2.07965  2.07965  2.07965  2.07965  …  2.07965  2.07965  2.07965  2.07965
+ 2.07965  2.07965  2.07965  2.07965     2.07965  2.07965  2.07965  2.07965
+ 2.07965  2.07965  2.07965  2.07965     2.07965  2.07965  2.07965  2.07965
 
 ;;; … 
 
 [:, :, 114] =
- 0.0      3.95161  3.95161  3.95161  …  3.9516   3.95161  3.95161  3.95161
- 3.95161  3.95161  3.95161  3.95161     3.9516   3.9516   3.95161  3.95161
- 3.95161  3.95161  3.95161  3.95161     3.9516   3.9516   3.9516   3.95161
- 3.9516   3.95161  3.95161  3.95161     3.95159  3.9516   3.9516   3.9516
- 3.9516   3.9516   3.9516   3.95161     3.95159  3.9516   3.9516   3.9516
- 3.9516   3.9516   3.9516   3.9516   …  3.95159  3.95159  3.9516   3.9516
- 3.9516   3.9516   3.9516   3.9516      3.95159  3.95159  3.95159  3.9516
- 3.9516   3.9516   3.9516   3.9516      3.95158  3.95159  3.95159  3.9516
- 3.95159  3.9516   3.9516   3.9516      3.95158  3.95159  3.95159  3.95159
- 3.95159  3.9516   3.9516   3.9516      3.95158  3.95159  3.95159  3.95159
+ 0.0      3.95209  3.95209  3.95209  …  3.95208  3.95208  3.95209  3.95209
+ 3.95208  3.95209  3.95209  3.95209     3.95208  3.95208  3.95208  3.95208
+ 3.95208  3.95208  3.95209  3.95209     3.95207  3.95208  3.95208  3.95208
+ 3.95208  3.95208  3.95208  3.95208     3.95207  3.95207  3.95208  3.95208
+ 3.95208  3.95208  3.95208  3.95208     3.95207  3.95207  3.95207  3.95208
+ 3.95207  3.95208  3.95208  3.95208  …  3.95206  3.95207  3.95207  3.95207
+ 3.95207  3.95208  3.95208  3.95208     3.95206  3.95207  3.95207  3.95207
+ 3.95207  3.95207  3.95208  3.95208     3.95206  3.95206  3.95207  3.95207
+ 3.95207  3.95207  3.95207  3.95208     3.95206  3.95206  3.95207  3.95207
+ 3.95207  3.95207  3.95207  3.95207     3.95206  3.95206  3.95207  3.95207
  ⋮                                   ⋱           ⋮                 
- 3.95162  3.95162  3.95162  3.95162     3.95161  3.95162  3.95162  3.95162
- 3.95162  3.95162  3.95162  3.95162  …  3.95161  3.95162  3.95162  3.95162
- 3.95162  3.95162  3.95162  3.95162     3.95161  3.95162  3.95162  3.95162
- 3.95162  3.95162  3.95162  3.95162     3.95161  3.95162  3.95162  3.95162
- 3.95162  3.95162  3.95162  3.95162     3.95161  3.95162  3.95162  3.95162
- 3.95162  3.95162  3.95162  3.95162     3.95161  3.95161  3.95162  3.95162
- 3.95162  3.95162  3.95162  3.95162  …  3.95161  3.95161  3.95161  3.95162
- 3.95161  3.95162  3.95162  3.95162     3.95161  3.95161  3.95161  3.95161
- 3.95161  3.95161  3.95161  3.95161     3.9516   3.95161  3.95161  3.95161
+ 3.9521   3.9521   3.9521   3.9521      3.95209  3.95209  3.95209  3.9521
+ 3.9521   3.9521   3.9521   3.9521   …  3.95209  3.95209  3.95209  3.9521
+ 3.9521   3.9521   3.9521   3.9521      3.95209  3.95209  3.95209  3.9521
+ 3.9521   3.9521   3.9521   3.9521      3.95209  3.95209  3.95209  3.9521
+ 3.95209  3.9521   3.9521   3.9521      3.95209  3.95209  3.95209  3.95209
+ 3.95209  3.95209  3.9521   3.9521      3.95209  3.95209  3.95209  3.95209
+ 3.95209  3.95209  3.95209  3.95209  …  3.95209  3.95209  3.95209  3.95209
+ 3.95209  3.95209  3.95209  3.95209     3.95208  3.95209  3.95209  3.95209
+ 3.95209  3.95209  3.95209  3.95209     3.95208  3.95208  3.95209  3.95209
 
 [:, :, 115] =
- 0.0      3.02212  3.02212  3.02212  …  3.02211  3.02211  3.02211  3.02212
- 3.02211  3.02212  3.02212  3.02212     3.0221   3.02211  3.02211  3.02211
- 3.02211  3.02211  3.02211  3.02212     3.0221   3.0221   3.02211  3.02211
- 3.02211  3.02211  3.02211  3.02211     3.0221   3.0221   3.02211  3.02211
- 3.02211  3.02211  3.02211  3.02211     3.02209  3.0221   3.0221   3.02211
- 3.0221   3.02211  3.02211  3.02211  …  3.02209  3.0221   3.0221   3.0221
- 3.0221   3.0221   3.02211  3.02211     3.02209  3.02209  3.0221   3.0221
- 3.0221   3.0221   3.0221   3.02211     3.02209  3.02209  3.0221   3.0221
- 3.0221   3.0221   3.0221   3.0221      3.02208  3.02209  3.02209  3.0221
- 3.0221   3.0221   3.0221   3.0221      3.02208  3.02209  3.02209  3.0221
+ 0.0      3.02655  3.02655  3.02655  …  3.02654  3.02654  3.02654  3.02655
+ 3.02654  3.02655  3.02655  3.02655     3.02653  3.02654  3.02654  3.02654
+ 3.02654  3.02654  3.02654  3.02655     3.02653  3.02653  3.02654  3.02654
+ 3.02654  3.02654  3.02654  3.02654     3.02653  3.02653  3.02654  3.02654
+ 3.02654  3.02654  3.02654  3.02654     3.02652  3.02653  3.02653  3.02654
+ 3.02653  3.02654  3.02654  3.02654  …  3.02652  3.02653  3.02653  3.02653
+ 3.02653  3.02653  3.02654  3.02654     3.02652  3.02652  3.02653  3.02653
+ 3.02653  3.02653  3.02653  3.02654     3.02652  3.02652  3.02653  3.02653
+ 3.02653  3.02653  3.02653  3.02653     3.02651  3.02652  3.02652  3.02653
+ 3.02653  3.02653  3.02653  3.02653     3.02651  3.02652  3.02652  3.02653
  ⋮                                   ⋱           ⋮                 
- 3.02213  3.02213  3.02213  3.02213     3.02212  3.02212  3.02213  3.02213
- 3.02213  3.02213  3.02213  3.02213  …  3.02212  3.02212  3.02213  3.02213
- 3.02213  3.02213  3.02213  3.02213     3.02212  3.02212  3.02213  3.02213
- 3.02213  3.02213  3.02213  3.02213     3.02212  3.02212  3.02213  3.02213
- 3.02213  3.02213  3.02213  3.02213     3.02212  3.02212  3.02212  3.02213
- 3.02212  3.02213  3.02213  3.02213     3.02212  3.02212  3.02212  3.02212
- 3.02212  3.02212  3.02212  3.02213  …  3.02211  3.02212  3.02212  3.02212
- 3.02212  3.02212  3.02212  3.02212     3.02211  3.02211  3.02212  3.02212
- 3.02212  3.02212  3.02212  3.02212     3.02211  3.02211  3.02211  3.02212
+ 3.02656  3.02656  3.02656  3.02656     3.02655  3.02655  3.02656  3.02656
+ 3.02656  3.02656  3.02656  3.02656  …  3.02655  3.02655  3.02656  3.02656
+ 3.02656  3.02656  3.02656  3.02656     3.02655  3.02655  3.02656  3.02656
+ 3.02656  3.02656  3.02656  3.02656     3.02655  3.02655  3.02656  3.02656
+ 3.02656  3.02656  3.02656  3.02656     3.02655  3.02655  3.02655  3.02656
+ 3.02655  3.02656  3.02656  3.02656     3.02655  3.02655  3.02655  3.02655
+ 3.02655  3.02655  3.02655  3.02656  …  3.02654  3.02655  3.02655  3.02655
+ 3.02655  3.02655  3.02655  3.02655     3.02654  3.02654  3.02655  3.02655
+ 3.02655  3.02655  3.02655  3.02655     3.02654  3.02654  3.02654  3.02655
 
 [:, :, 116] =
- 0.0      1.74765  1.74765  1.74765  …  1.74764  1.74765  1.74765  1.74765
- 1.74765  1.74765  1.74765  1.74765     1.74764  1.74764  1.74765  1.74765
- 1.74765  1.74765  1.74765  1.74765     1.74764  1.74764  1.74764  1.74765
- 1.74764  1.74765  1.74765  1.74765     1.74764  1.74764  1.74764  1.74764
- 1.74764  1.74764  1.74764  1.74765     1.74763  1.74764  1.74764  1.74764
- 1.74764  1.74764  1.74764  1.74764  …  1.74763  1.74763  1.74764  1.74764
- 1.74764  1.74764  1.74764  1.74764     1.74763  1.74763  1.74764  1.74764
- 1.74764  1.74764  1.74764  1.74764     1.74763  1.74763  1.74763  1.74764
- 1.74764  1.74764  1.74764  1.74764     1.74763  1.74763  1.74763  1.74764
- 1.74764  1.74764  1.74764  1.74764     1.74762  1.74763  1.74763  1.74764
+ 0.0      1.75188  1.75188  1.75188  …  1.75187  1.75187  1.75187  1.75188
+ 1.75187  1.75188  1.75188  1.75188     1.75187  1.75187  1.75187  1.75187
+ 1.75187  1.75187  1.75187  1.75188     1.75186  1.75187  1.75187  1.75187
+ 1.75187  1.75187  1.75187  1.75187     1.75186  1.75186  1.75187  1.75187
+ 1.75187  1.75187  1.75187  1.75187     1.75186  1.75186  1.75187  1.75187
+ 1.75187  1.75187  1.75187  1.75187  …  1.75186  1.75186  1.75186  1.75187
+ 1.75187  1.75187  1.75187  1.75187     1.75186  1.75186  1.75186  1.75187
+ 1.75186  1.75187  1.75187  1.75187     1.75185  1.75186  1.75186  1.75186
+ 1.75186  1.75187  1.75187  1.75187     1.75185  1.75186  1.75186  1.75186
+ 1.75186  1.75187  1.75187  1.75187     1.75185  1.75186  1.75186  1.75186
  ⋮                                   ⋱           ⋮                 
- 1.74766  1.74766  1.74766  1.74766     1.74765  1.74765  1.74766  1.74766
- 1.74766  1.74766  1.74766  1.74766  …  1.74765  1.74766  1.74766  1.74766
- 1.74766  1.74766  1.74766  1.74766     1.74765  1.74766  1.74766  1.74766
- 1.74766  1.74766  1.74766  1.74766     1.74765  1.74765  1.74766  1.74766
- 1.74766  1.74766  1.74766  1.74766     1.74765  1.74765  1.74766  1.74766
- 1.74766  1.74766  1.74766  1.74766     1.74765  1.74765  1.74765  1.74766
- 1.74765  1.74766  1.74766  1.74766  …  1.74765  1.74765  1.74765  1.74765
- 1.74765  1.74765  1.74765  1.74766     1.74765  1.74765  1.74765  1.74765
- 1.74765  1.74765  1.74765  1.74765     1.74764  1.74765  1.74765  1.74765</code></pre><p>This then gives an array of results for the <code>u</code> and <code>v</code> separately, each dimension corresponding to the discrete form of the independent variables.</p><p>Using this high-level indexing, we can create an animation of the solution of the Brusselator as follows. For <code>u</code> we receive:</p><pre><code class="language-julia hljs">import Plots
+ 1.75189  1.75189  1.75189  1.75189     1.75188  1.75188  1.75188  1.75189
+ 1.75189  1.75189  1.75189  1.75189  …  1.75188  1.75188  1.75188  1.75189
+ 1.75189  1.75189  1.75189  1.75189     1.75188  1.75188  1.75188  1.75189
+ 1.75188  1.75189  1.75189  1.75189     1.75188  1.75188  1.75188  1.75188
+ 1.75188  1.75188  1.75189  1.75189     1.75188  1.75188  1.75188  1.75188
+ 1.75188  1.75188  1.75188  1.75188     1.75188  1.75188  1.75188  1.75188
+ 1.75188  1.75188  1.75188  1.75188  …  1.75187  1.75188  1.75188  1.75188
+ 1.75188  1.75188  1.75188  1.75188     1.75187  1.75187  1.75188  1.75188
+ 1.75188  1.75188  1.75188  1.75188     1.75187  1.75187  1.75187  1.75188</code></pre><p>This then gives an array of results for the <code>u</code> and <code>v</code> separately, each dimension corresponding to the discrete form of the independent variables.</p><p>Using this high-level indexing, we can create an animation of the solution of the Brusselator as follows. For <code>u</code> we receive:</p><pre><code class="language-julia hljs">import Plots
 anim = Plots.@animate for k in 1:length(discrete_t)
     Plots.heatmap(solu[2:end, 2:end, k], title = &quot;$(discrete_t[k])&quot;) # 2:end since end = 1, periodic condition
 end
 Plots.gif(anim, &quot;plots/Brusselator2Dsol_u.gif&quot;, fps = 8)</code></pre><p><img src="https://user-images.githubusercontent.com/9698054/159934498-e5c21b13-c63b-4cd2-9149-49e521765141.gif" alt="Brusselator2Dsol_u"/></p><p>and for <code>v</code>:</p><pre><code class="language-julia hljs">anim = Plots.@animate for k in 1:length(discrete_t)
     Plots.heatmap(solv[2:end, 2:end, k], title = &quot;$(discrete_t[k])&quot;)
 end
-Plots.gif(anim, &quot;plots/Brusselator2Dsol_v.gif&quot;, fps = 8)</code></pre><p><img src="https://i.imgur.com/3kQNMI3.gif" alt="Brusselator2Dsol_v"/></p><h2 id="Why-Keep-the-Array-Form-DAE?"><a class="docs-heading-anchor" href="#Why-Keep-the-Array-Form-DAE?">Why Keep the Array-Form DAE?</a><a id="Why-Keep-the-Array-Form-DAE?-1"></a><a class="docs-heading-anchor-permalink" href="#Why-Keep-the-Array-Form-DAE?" title="Permalink"></a></h2><p>MethodOfLines keeps the spatial operations as array-slice equations when it constructs the <code>DAEProblem</code>. Code generation therefore follows the array representation instead of generating a separate scalar expression for every grid point. Keep this array-form problem and solve it with a <a href="https://docs.sciml.ai/DiffEqDocs/stable/solvers/dae_solve/">DAE solver</a> to retain grid-independent symbolic compilation.</p><p>If you&#39;re interested in figuring out what&#39;s the fastest current solver for this kind of PDE, check out the <a href="https://docs.sciml.ai/SciMLBenchmarksOutput/stable/StiffODE/Bruss/">Brusselator benchmark in SciMLBenchmarks.jl</a></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../blackhole/">« Discovering the Relativistic Corrections to Binary Black Hole Dynamics</a><a class="docs-footer-nextpage" href="../pinngpu/">GPU-Accelerated Physics-Informed Neural Network (PINN) PDE Solvers »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Thursday 17 December 2026 02:14">Thursday 17 December 2026</span>. Using Julia version 1.11.9.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+Plots.gif(anim, &quot;plots/Brusselator2Dsol_v.gif&quot;, fps = 8)</code></pre><p><img src="https://i.imgur.com/3kQNMI3.gif" alt="Brusselator2Dsol_v"/></p><h2 id="Why-Keep-the-Array-Form-DAE?"><a class="docs-heading-anchor" href="#Why-Keep-the-Array-Form-DAE?">Why Keep the Array-Form DAE?</a><a id="Why-Keep-the-Array-Form-DAE?-1"></a><a class="docs-heading-anchor-permalink" href="#Why-Keep-the-Array-Form-DAE?" title="Permalink"></a></h2><p>MethodOfLines keeps the spatial operations as array-slice equations when it constructs the <code>DAEProblem</code>. Code generation therefore follows the array representation instead of generating a separate scalar expression for every grid point. Keep this array-form problem and solve it with a <a href="https://docs.sciml.ai/DiffEqDocs/stable/solvers/dae_solve/">DAE solver</a> to retain grid-independent symbolic compilation.</p><p>If you&#39;re interested in figuring out what&#39;s the fastest current solver for this kind of PDE, check out the <a href="https://docs.sciml.ai/SciMLBenchmarksOutput/stable/StiffODE/Bruss/">Brusselator benchmark in SciMLBenchmarks.jl</a></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../blackhole/">« Discovering the Relativistic Corrections to Binary Black Hole Dynamics</a><a class="docs-footer-nextpage" href="../pinngpu/">GPU-Accelerated Physics-Informed Neural Network (PINN) PDE Solvers »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 18 December 2026 05:28">Friday 18 December 2026</span>. Using Julia version 1.11.9.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
