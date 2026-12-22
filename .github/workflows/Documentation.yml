@@ -99,4 +99,16 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           export PATH="$HOME/bin:$PATH"
-          aws s3 sync --delete --acl=public-read docs/build s3://docs.sciml.ai --cache-control max-age=600
+          # Increase S3 transfer concurrency and silence per-file progress output so
+          # syncing ~300k files finishes well within the 1-hour OIDC STS token window.
+          export AWS_CONFIG_FILE="$RUNNER_TEMP/aws-s3.conf"
+          cat > "$AWS_CONFIG_FILE" << 'EOF'
+          [default]
+          s3 =
+              max_concurrent_requests = 64
+              max_queue_size = 10000
+          EOF
+          echo "Syncing $(find docs/build -type f | wc -l) files to s3://docs.sciml.ai"
+          SECONDS=0
+          aws s3 sync --delete --only-show-errors --acl=public-read docs/build s3://docs.sciml.ai --cache-control max-age=600
+          echo "S3 sync completed in ${SECONDS}s"

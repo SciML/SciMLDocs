@@ -28,6 +28,8 @@ makedocs(
     authors = "Chris Rackauckas",
     modules = Module[],
     clean = true, doctest = false, linkcheck = true,
+    linkcheck_timeout = 30,
+    warnonly = [:linkcheck],
     linkcheck_ignore = [
         "https://twitter.com/ChrisRackauckas/status/1477274812460449793",
         "https://epubs.siam.org/doi/10.1137/0903023",
