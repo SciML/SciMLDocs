@@ -764,6 +764,12 @@ category = "Equation Solvers"
 blurb = "CVODE, ARKODE, IDA, and KINSOL wrappers."
 embedded_in = "DiffEqDocs"
 
+[packages."SciMLBenchmarkTools.jl"]
+placement = "dropdown"
+category = "Developer Documentation"
+blurb = "Declarative cross-domain solver benchmarking profiles, catalogs, and work-precision reports."
+dropdown = "SciMLBenchmarkTools"
+
 [packages."SciMLTesting.jl"]
 placement = "overview"
 category = "Developer Documentation"

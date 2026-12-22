@@ -49,6 +49,7 @@ for those docs rather than a second copy in the navigation bar.
 | [ColPrac](https://github.com/SciML/ColPrac) | Navigation → Developer Documentation | Collaborative practices for community packages. |
 | [DiffEqDevDocs.jl](https://github.com/SciML/DiffEqDevDocs.jl) | Navigation → Developer Documentation | DiffEq developer documentation (archived repo, still published). |
 | [OrgMaintenanceScripts.jl](https://github.com/SciML/OrgMaintenanceScripts.jl) | Navigation → Developer Documentation | Scripts for maintaining a large GitHub organization. |
+| [SciMLBenchmarkTools.jl](https://github.com/SciML/SciMLBenchmarkTools.jl) | Navigation → Developer Documentation | Declarative cross-domain solver benchmarking profiles, catalogs, and work-precision reports. |
 | [SciMLStyle](https://github.com/SciML/SciMLStyle) | Navigation → Developer Documentation | SciML Julia style guide. |
 
 ### Equation Solvers

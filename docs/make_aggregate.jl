@@ -145,6 +145,7 @@ docsmodules = [
             "Tables" =#],                                 #= "RecipesBase", =#
         "Developer Documentation" => [
             "SciMLStyle", "ColPrac", "DiffEqDevDocs", "OrgMaintenanceScripts",
+            "SciMLBenchmarkTools",
         ],
         "Extra Resources" => [
             "SciMLWorkshop",
