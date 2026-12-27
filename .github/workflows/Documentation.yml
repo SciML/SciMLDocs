@@ -87,23 +87,21 @@ jobs:
           export PATH="$HOME/bin:$PATH"
           aws --version
       # Short-lived credentials via GitHub OIDC federation. The role's trust policy only
-      # accepts tokens for refs/heads/main of this repo. Configured right before the deploy
-      # (not at job start) so the session doesn't expire during the multi-hour build.
-      - name: "Configure AWS credentials"
-        if: github.event_name != 'pull_request'
-        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
-        with:
-          role-to-assume: arn:aws:iam::873569884612:role/sciml_docs_uploader
-          aws-region: us-east-1
+      # accepts tokens for refs/heads/main of this repo. The sync can take longer than
+      # one role session, so the AWS CLI fetches credentials itself (credential_process)
+      # and renews them before they expire.
       - name: "Deploy to S3"
         if: github.event_name != 'pull_request'
+        env:
+          AWS_ROLE_ARN: arn:aws:iam::873569884612:role/sciml_docs_uploader
+          AWS_REGION: us-east-1
         run: |
           export PATH="$HOME/bin:$PATH"
-          # Increase S3 transfer concurrency and silence per-file progress output so
-          # syncing ~300k files finishes well within the 1-hour OIDC STS token window.
+          # Increase S3 transfer concurrency and silence per-file progress output.
           export AWS_CONFIG_FILE="$RUNNER_TEMP/aws-s3.conf"
-          cat > "$AWS_CONFIG_FILE" << 'EOF'
+          cat > "$AWS_CONFIG_FILE" << EOF
           [default]
+          credential_process = bash "$GITHUB_WORKSPACE/.github/scripts/aws_oidc_credentials.sh"
           s3 =
               max_concurrent_requests = 64
               max_queue_size = 10000
