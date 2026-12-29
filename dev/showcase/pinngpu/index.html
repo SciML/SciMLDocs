@@ -21,67 +21,7 @@ import Printf
 import Random
 
 # Plotting
-import Plots</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU name (from build time).
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:71
-┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU feature flag: +avx512ifma.
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
-┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU feature flag: +sha.
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
-┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU feature flag: +vpclmulqdq.
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
-┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU feature flag: +avx512bf16.
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
-┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU feature flag: +gfni.
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
-┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU feature flag: +avx512bitalg.
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
-┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU feature flag: +avx512vnni.
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
-┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU feature flag: +avx512vpopcntdq.
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
-┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU feature flag: +clzero.
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
-┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU feature flag: +rdpid.
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
-┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU feature flag: +sse4a.
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
-┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU feature flag: +avx512vbmi2.
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
-┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU feature flag: +vaes.
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
-┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU feature flag: -rtm.
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
-┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU feature flag: +mwaitx.
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
-┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU feature flag: +wbnoinvd.
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
-┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU feature flag: +rdpru.
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
-┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU feature flag: +avx512vbmi.
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
-┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
-│ Will continue with incorrect CPU feature flag: +shstk.
-└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
-┌ Warning: cuDNN is not functional. Some functionality will not be available.
+import Plots</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">┌ Warning: cuDNN is not functional. Some functionality will not be available.
 └ @ cuDNNExt ~/.julia/packages/MLDataDevices/GUg6w/ext/cuDNNExt.jl:23
 ┌ Warning: No functional GPU backend found! Defaulting to CPU.
 │
@@ -141,7 +81,7 @@ chain = Lux.Chain(
     Lux.Dense(inner, inner, Lux.σ),
     Lux.Dense(inner, 1)
 )
-ps = Lux.setup(Random.default_rng(), chain)[1]</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">(layer_1 = (weight = Float32[-0.9113759 0.8181596 0.2896583; 0.39436114 -0.8534665 -0.990605; … ; 0.48231936 0.3240074 -0.989107; -0.2187208 -0.66535974 0.8963398], bias = Float32[-0.38992813, 0.010929905, -0.18110946, -0.41365767, -0.12082663, -0.24334858, 0.5044987, 0.38213992, -0.4083305, 0.19576688  …  -0.021455666, -0.5253283, 0.010654603, 0.3615409, -0.3211196, -0.20755649, 0.09570071, -0.047543153, -0.15146817, -0.16449292]), layer_2 = (weight = Float32[-0.18647012 -0.0067454237 … -0.21149834 -0.010158935; 0.28357142 0.085548475 … -0.3027566 -0.17772262; … ; -0.2679555 0.24199997 … -0.2389394 0.32613626; 0.3284366 -0.18152802 … 0.15213406 0.31159255], bias = Float32[-0.18051359, 0.08807602, 0.07043197, -0.13472645, -0.08252094, -0.047980618, -0.1256946, -0.058690764, 0.055995367, -0.14424908  …  -0.15207374, 0.19807911, -0.17332065, -0.10283873, 0.08853634, 0.08800838, -0.063810945, -0.07115624, -0.011578416, 0.10615139]), layer_3 = (weight = Float32[0.24111006 0.19348408 … -0.030223005 0.068399236; -0.2933588 -0.29579732 … -0.3345415 0.21704026; … ; -0.15725245 0.24938472 … -0.061349757 0.21328816; 0.0018531269 0.27916518 … 0.12982804 0.1795511], bias = Float32[-0.18561769, 0.011278105, -0.19519517, -0.17825806, -0.11667471, -0.12957689, 0.18063088, -0.049131848, -0.17929693, -0.1609821  …  -0.117218755, -0.07592068, 0.051277183, 0.076970175, -0.14522707, -0.18902504, -0.18031597, 0.07259514, 0.12232073, 0.032118607]), layer_4 = (weight = Float32[0.17234086 0.120740175 … 0.22295089 0.20792125; -0.10874034 0.0981013 … -0.2030198 0.18720374; … ; 0.25982156 0.23230907 … -0.06844359 -0.044697877; -0.008205832 -0.1079044 … 0.063656636 0.083963975], bias = Float32[-0.13668947, -0.17179286, 0.036176108, 0.0500144, -0.10778904, 0.09301405, 0.03728466, -0.04746604, 0.16668618, -0.01495781  …  -0.01948607, 0.039039373, 0.1059891, -0.08485794, -0.09684803, 0.1827881, -0.17019553, -0.06120775, 0.075944975, 0.1352963]), layer_5 = (weight = Float32[0.21836488 0.07498332 … 0.22231242 -0.10875805], bias = Float32[0.13816305]))</code></pre><h2 id="Step-4:-Place-it-on-the-GPU."><a class="docs-heading-anchor" href="#Step-4:-Place-it-on-the-GPU.">Step 4: Place it on the GPU.</a><a id="Step-4:-Place-it-on-the-GPU.-1"></a><a class="docs-heading-anchor-permalink" href="#Step-4:-Place-it-on-the-GPU." title="Permalink"></a></h2><p>Just plop it on that sucker. We must ensure that our initial parameters for the neural network are on the GPU. If that is done, then the internal computations will all take place on the GPU. This is done by using the <code>gpud</code> function (i.e. the GPU device we created at the start) on the initial parameters, like:</p><pre><code class="language-julia hljs">ps = ps |&gt; ComponentArray |&gt; gpud .|&gt; Float64</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">ComponentVector{Float64}(layer_1 = (weight = [-0.911375880241394 0.8181595802307129 0.2896583080291748; 0.39436113834381104 -0.8534665107727051 -0.9906049966812134; … ; 0.48231935501098633 0.32400739192962646 -0.9891070127487183; -0.21872079372406006 -0.6653597354888916 0.8963397741317749], bias = [-0.3899281322956085, 0.010929904878139496, -0.1811094582080841, -0.41365766525268555, -0.12082663178443909, -0.24334858357906342, 0.5044987201690674, 0.3821399211883545, -0.408330500125885, 0.195766881108284  …  -0.021455666050314903, -0.5253282785415649, 0.010654603131115437, 0.36154091358184814, -0.32111960649490356, -0.20755648612976074, 0.0957007110118866, -0.047543153166770935, -0.1514681726694107, -0.1644929200410843]), layer_2 = (weight = [-0.1864701211452484 -0.0067454236559569836 … -0.21149833500385284 -0.010158934630453587; 0.28357142210006714 0.08554847538471222 … -0.3027566075325012 -0.17772261798381805; … ; -0.2679555118083954 0.24199996888637543 … -0.23893940448760986 0.3261362612247467; 0.32843661308288574 -0.1815280169248581 … 0.15213406085968018 0.31159254908561707], bias = [-0.18051359057426453, 0.08807601779699326, 0.07043197005987167, -0.13472644984722137, -0.08252093940973282, -0.047980617731809616, -0.12569460272789001, -0.058690764009952545, 0.05599536746740341, -0.1442490816116333  …  -0.15207374095916748, 0.19807910919189453, -0.17332065105438232, -0.10283873230218887, 0.088536337018013, 0.08800838142633438, -0.06381094455718994, -0.07115624099969864, -0.01157841645181179, 0.10615138709545135]), layer_3 = (weight = [0.24111005663871765 0.1934840828180313 … -0.030223004519939423 0.06839923560619354; -0.29335880279541016 -0.29579731822013855 … -0.3345414996147156 0.2170402556657791; … ; -0.1572524458169937 0.24938471615314484 … -0.06134975701570511 0.21328815817832947; 0.001853126916103065 0.2791651785373688 … 0.12982803583145142 0.17955109477043152], bias = [-0.18561768531799316, 0.011278104968369007, -0.19519516825675964, -0.17825806140899658, -0.11667470633983612, -0.1295768916606903, 0.1806308776140213, -0.0491318479180336, -0.17929692566394806, -0.16098210215568542  …  -0.1172187551856041, -0.07592067867517471, 0.05127718299627304, 0.076970174908638, -0.1452270746231079, -0.18902504444122314, -0.18031597137451172, 0.07259514182806015, 0.12232072651386261, 0.03211860731244087]), layer_4 = (weight = [0.17234085500240326 0.12074017524719238 … 0.22295089066028595 0.20792125165462494; -0.10874033719301224 0.09810130298137665 … -0.20301979780197144 0.18720373511314392; … ; 0.2598215639591217 0.23230907320976257 … -0.06844358891248703 -0.044697877019643784; -0.008205831982195377 -0.10790439695119858 … 0.06365663558244705 0.08396397531032562], bias = [-0.1366894692182541, -0.1717928647994995, 0.036176107823848724, 0.050014398992061615, -0.1077890396118164, 0.09301404654979706, 0.03728466108441353, -0.04746603965759277, 0.16668617725372314, -0.014957809820771217  …  -0.019486069679260254, 0.03903937339782715, 0.10598909854888916, -0.08485794067382812, -0.0968480333685875, 0.18278810381889343, -0.170195534825325, -0.06120774894952774, 0.07594497501850128, 0.1352963000535965]), layer_5 = (weight = [0.218364879488945 0.07498332113027573 … 0.22231242060661316 -0.10875804722309113], bias = [0.13816304504871368]))</code></pre><h2 id="Step-5:-Discretize-the-PDE-via-a-PINN-Training-Strategy"><a class="docs-heading-anchor" href="#Step-5:-Discretize-the-PDE-via-a-PINN-Training-Strategy">Step 5: Discretize the PDE via a PINN Training Strategy</a><a id="Step-5:-Discretize-the-PDE-via-a-PINN-Training-Strategy-1"></a><a class="docs-heading-anchor-permalink" href="#Step-5:-Discretize-the-PDE-via-a-PINN-Training-Strategy" title="Permalink"></a></h2><pre><code class="language-julia hljs">strategy = NeuralPDE.GridTraining(0.1)
+ps = Lux.setup(Random.default_rng(), chain)[1]</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">(layer_1 = (weight = Float32[-0.8798013 -0.5216967 -0.71149933; 0.76899576 0.9398029 -0.82550335; … ; 0.7523085 -0.06530416 -0.6257018; -0.74218047 -0.70426786 -0.8570012], bias = Float32[0.41374192, 0.2714669, 0.48459467, -0.09137172, -0.105766304, -0.1655348, -0.17429614, 0.20257318, -0.14348221, -0.42211267  …  0.5149243, -0.019373901, 0.38174966, 0.42517003, -0.4849262, -0.1548464, -0.5725769, -0.16994809, -0.4301859, -0.026828256]), layer_2 = (weight = Float32[0.043728635 -0.2574068 … -0.2589302 -0.33069333; -0.15531471 0.1241529 … 0.13998295 -0.2708418; … ; 0.32303602 0.025582774 … 0.0142736 -0.21618564; -0.16491988 0.09772324 … 0.1254625 -0.17383698], bias = Float32[-0.18860832, -0.05666704, 0.11725976, 0.1577642, 0.13296132, 0.14329036, 0.008936191, -0.021943282, 0.030062843, -0.041628383  …  -0.14413925, 0.16463098, -0.15027304, -0.052530028, -0.018334484, 0.16278665, -0.021227812, 0.03995075, 0.015677452, -0.17030175]), layer_3 = (weight = Float32[0.06648516 0.07642213 … 0.26218912 -0.29985064; 0.26480752 -0.19504811 … 0.20949535 -0.13578798; … ; 0.040898006 0.08898957 … 0.092450075 -0.19277014; -0.22460237 0.069991834 … -0.16796198 0.22870928], bias = Float32[-0.032860566, 0.15371108, -0.05509436, -0.10635559, -0.17026892, 0.111614086, 0.09672403, 0.059871603, -0.06377311, 0.02056632  …  0.18948367, 0.030669928, -0.17978103, -0.022841549, -0.13796425, 0.059205197, 0.08125329, -0.094623186, 0.07763259, 0.030234337]), layer_4 = (weight = Float32[-0.27009478 0.17509408 … -0.0021725048 -0.26713422; 0.20488295 0.010713778 … 0.19831857 -0.10138448; … ; -0.22253385 -0.28505936 … -0.27215365 0.28911486; 0.25376636 -0.15984935 … 0.21615095 0.017760245], bias = Float32[-0.11971774, -0.057822276, -0.026474405, -0.19573529, 0.19132802, 0.12568684, 0.08921826, 0.101364926, -0.035719346, 0.13459222  …  -0.12929842, 0.11384573, -0.06436648, -0.16470066, -0.11859455, 0.17181571, 0.18948242, 0.002549696, 0.08009336, -0.15358904]), layer_5 = (weight = Float32[-0.04695607 -0.22111651 … -0.10363541 -0.23744923], bias = Float32[-0.041032314]))</code></pre><h2 id="Step-4:-Place-it-on-the-GPU."><a class="docs-heading-anchor" href="#Step-4:-Place-it-on-the-GPU.">Step 4: Place it on the GPU.</a><a id="Step-4:-Place-it-on-the-GPU.-1"></a><a class="docs-heading-anchor-permalink" href="#Step-4:-Place-it-on-the-GPU." title="Permalink"></a></h2><p>Just plop it on that sucker. We must ensure that our initial parameters for the neural network are on the GPU. If that is done, then the internal computations will all take place on the GPU. This is done by using the <code>gpud</code> function (i.e. the GPU device we created at the start) on the initial parameters, like:</p><pre><code class="language-julia hljs">ps = ps |&gt; ComponentArray |&gt; gpud .|&gt; Float64</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">ComponentVector{Float64}(layer_1 = (weight = [-0.8798012733459473 -0.5216966867446899 -0.7114993333816528; 0.7689957618713379 0.939802885055542 -0.8255033493041992; … ; 0.7523084878921509 -0.06530416011810303 -0.6257017850875854; -0.7421804666519165 -0.7042678594589233 -0.8570011854171753], bias = [0.41374191641807556, 0.2714669108390808, 0.4845946729183197, -0.09137172251939774, -0.10576630383729935, -0.16553479433059692, -0.17429614067077637, 0.20257318019866943, -0.14348220825195312, -0.42211267352104187  …  0.5149242877960205, -0.019373901188373566, 0.3817496597766876, 0.42517003417015076, -0.4849261939525604, -0.1548464000225067, -0.5725768804550171, -0.16994808614253998, -0.4301859140396118, -0.026828255504369736]), layer_2 = (weight = [0.04372863471508026 -0.2574068009853363 … -0.2589302062988281 -0.3306933343410492; -0.15531471371650696 0.12415289878845215 … 0.13998295366764069 -0.2708418071269989; … ; 0.3230360150337219 0.025582773610949516 … 0.014273599721491337 -0.21618564426898956; -0.1649198830127716 0.09772323817014694 … 0.12546250224113464 -0.17383697628974915], bias = [-0.188608318567276, -0.05666704103350639, 0.11725976318120956, 0.15776419639587402, 0.13296131789684296, 0.14329035580158234, 0.008936190977692604, -0.021943282335996628, 0.03006284311413765, -0.041628383100032806  …  -0.14413924515247345, 0.1646309792995453, -0.15027303993701935, -0.05253002792596817, -0.018334483727812767, 0.16278664767742157, -0.02122781239449978, 0.03995075076818466, 0.015677452087402344, -0.17030175030231476]), layer_3 = (weight = [0.06648515909910202 0.07642213255167007 … 0.262189120054245 -0.2998506426811218; 0.2648075222969055 -0.19504810869693756 … 0.20949535071849823 -0.1357879787683487; … ; 0.04089800640940666 0.08898957073688507 … 0.09245007485151291 -0.19277013838291168; -0.2246023714542389 0.069991834461689 … -0.167961984872818 0.22870928049087524], bias = [-0.032860565930604935, 0.15371108055114746, -0.055094361305236816, -0.10635559260845184, -0.1702689230442047, 0.11161408573389053, 0.09672403335571289, 0.059871602803468704, -0.06377311050891876, 0.020566320046782494  …  0.1894836723804474, 0.0306699275970459, -0.17978103458881378, -0.022841548547148705, -0.13796424865722656, 0.05920519679784775, 0.0812532901763916, -0.09462318569421768, 0.0776325911283493, 0.030234336853027344]), layer_4 = (weight = [-0.27009478211402893 0.17509408295154572 … -0.002172504784539342 -0.2671342194080353; 0.20488294959068298 0.01071377843618393 … 0.19831857085227966 -0.1013844832777977; … ; -0.22253385186195374 -0.2850593626499176 … -0.2721536457538605 0.2891148626804352; 0.25376635789871216 -0.1598493456840515 … 0.21615095436573029 0.017760245129466057], bias = [-0.11971773952245712, -0.057822275906801224, -0.026474405080080032, -0.19573529064655304, 0.1913280189037323, 0.12568683922290802, 0.08921825885772705, 0.10136492550373077, -0.03571934625506401, 0.1345922201871872  …  -0.12929841876029968, 0.11384572833776474, -0.06436648219823837, -0.16470065712928772, -0.11859454959630966, 0.17181570827960968, 0.1894824206829071, 0.0025496960151940584, 0.08009336143732071, -0.15358904004096985]), layer_5 = (weight = [-0.04695606976747513 -0.22111651301383972 … -0.10363540798425674 -0.23744922876358032], bias = [-0.04103231430053711]))</code></pre><h2 id="Step-5:-Discretize-the-PDE-via-a-PINN-Training-Strategy"><a class="docs-heading-anchor" href="#Step-5:-Discretize-the-PDE-via-a-PINN-Training-Strategy">Step 5: Discretize the PDE via a PINN Training Strategy</a><a id="Step-5:-Discretize-the-PDE-via-a-PINN-Training-Strategy-1"></a><a class="docs-heading-anchor-permalink" href="#Step-5:-Discretize-the-PDE-via-a-PINN-Training-Strategy" title="Permalink"></a></h2><pre><code class="language-julia hljs">strategy = NeuralPDE.GridTraining(0.1)
 discretization = NeuralPDE.PhysicsInformedNN(
     chain,
     strategy,
@@ -149,26 +89,26 @@ discretization = NeuralPDE.PhysicsInformedNN(
 )
 prob = NeuralPDE.discretize(pde_system, discretization)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr38_2" style="color:#56b6c2">OptimizationProblem</span>. In-place: <span class="sgr38_2" style="color:#56b6c2">true</span>
 u0: 2076-element Vector{Float64}:
- -0.911375880241394
-  0.39436113834381104
- -0.8870114088058472
-  0.9194422960281372
- -0.1601121425628662
- -0.6612184047698975
- -0.887140154838562
-  0.34728729724884033
- -0.9923200607299805
- -0.32001280784606934
+ -0.8798012733459473
+  0.7689957618713379
+  0.37139713764190674
+ -0.11801183223724365
+  0.9855343103408813
+ -0.38499295711517334
+ -0.8213052749633789
+  0.19295132160186768
+  0.1258995532989502
+  0.46850407123565674
   ⋮
-  0.11487619578838348
-  0.06801044195890427
-  0.04032255709171295
- -0.14981599152088165
- -0.20478925108909607
-  0.3118080198764801
-  0.22231242060661316
- -0.10875804722309113
-  0.13816304504871368</code></pre><h2 id="Step-6:-Solve-the-Optimization-Problem"><a class="docs-heading-anchor" href="#Step-6:-Solve-the-Optimization-Problem">Step 6: Solve the Optimization Problem</a><a id="Step-6:-Solve-the-Optimization-Problem-1"></a><a class="docs-heading-anchor-permalink" href="#Step-6:-Solve-the-Optimization-Problem" title="Permalink"></a></h2><pre><code class="language-julia hljs">callback = function (state, l)
+ -0.09640105068683624
+  0.05760208144783974
+ -0.11974937468767166
+  0.17701730132102966
+  0.10220002382993698
+ -0.19804903864860535
+ -0.10363540798425674
+ -0.23744922876358032
+ -0.04103231430053711</code></pre><h2 id="Step-6:-Solve-the-Optimization-Problem"><a class="docs-heading-anchor" href="#Step-6:-Solve-the-Optimization-Problem">Step 6: Solve the Optimization Problem</a><a id="Step-6:-Solve-the-Optimization-Problem-1"></a><a class="docs-heading-anchor-permalink" href="#Step-6:-Solve-the-Optimization-Problem" title="Permalink"></a></h2><pre><code class="language-julia hljs">callback = function (state, l)
     println(&quot;Current loss is: $l&quot;)
     return false
 end
@@ -180,7 +120,7 @@ ivs: 3-element Vector{Symbolics.Num}:
  x
  ydomain:([0.0, 0.020202020202020204, 0.04040404040404041, 0.06060606060606061, 0.08080808080808081, 0.10101010101010101, 0.12121212121212122, 0.1414141414141414, 0.16161616161616163, 0.18181818181818182  …  1.8181818181818181, 1.8383838383838385, 1.8585858585858586, 1.878787878787879, 1.898989898989899, 1.9191919191919191, 1.9393939393939394, 1.9595959595959596, 1.97979797979798, 2.0], [0.0, 0.020202020202020204, 0.04040404040404041, 0.06060606060606061, 0.08080808080808081, 0.10101010101010101, 0.12121212121212122, 0.1414141414141414, 0.16161616161616163, 0.18181818181818182  …  1.8181818181818181, 1.8383838383838385, 1.8585858585858586, 1.878787878787879, 1.898989898989899, 1.9191919191919191, 1.9393939393939394, 1.9595959595959596, 1.97979797979798, 2.0], [0.0, 0.020202020202020204, 0.04040404040404041, 0.06060606060606061, 0.08080808080808081, 0.10101010101010101, 0.12121212121212122, 0.1414141414141414, 0.16161616161616163, 0.18181818181818182  …  1.8181818181818181, 1.8383838383838385, 1.8585858585858586, 1.878787878787879, 1.898989898989899, 1.9191919191919191, 1.9393939393939394, 1.9595959595959596, 1.97979797979798, 2.0])
 u: Dict{Any, Any} with 1 entry:
-  u(t, x, y) =&gt; [1.53825 1.55508 … -3.16048 -3.35196; 1.40177 1.41885 … -3.5383…</code></pre><p>We then use the <code>remake</code> function to rebuild the PDE problem to start a new optimization at the optimized parameters, and continue with a lower learning rate:</p><pre><code class="language-julia hljs">prob = OPT.remake(prob, u0 = res.u)
+  u(t, x, y) =&gt; [0.748783 0.762052 … -4.17365 -4.40962; 0.653151 0.663764 … -4.…</code></pre><p>We then use the <code>remake</code> function to rebuild the PDE problem to start a new optimization at the optimized parameters, and continue with a lower learning rate:</p><pre><code class="language-julia hljs">prob = OPT.remake(prob, u0 = res.u)
 res = OPT.solve(prob, Adam(0.001); callback, maxiters = 2500);</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">retcode: Default
 Interpolation: Dict{Any, Any}
 ivs: 3-element Vector{Symbolics.Num}:
@@ -188,7 +128,7 @@ ivs: 3-element Vector{Symbolics.Num}:
  x
  ydomain:([0.0, 0.020202020202020204, 0.04040404040404041, 0.06060606060606061, 0.08080808080808081, 0.10101010101010101, 0.12121212121212122, 0.1414141414141414, 0.16161616161616163, 0.18181818181818182  …  1.8181818181818181, 1.8383838383838385, 1.8585858585858586, 1.878787878787879, 1.898989898989899, 1.9191919191919191, 1.9393939393939394, 1.9595959595959596, 1.97979797979798, 2.0], [0.0, 0.020202020202020204, 0.04040404040404041, 0.06060606060606061, 0.08080808080808081, 0.10101010101010101, 0.12121212121212122, 0.1414141414141414, 0.16161616161616163, 0.18181818181818182  …  1.8181818181818181, 1.8383838383838385, 1.8585858585858586, 1.878787878787879, 1.898989898989899, 1.9191919191919191, 1.9393939393939394, 1.9595959595959596, 1.97979797979798, 2.0], [0.0, 0.020202020202020204, 0.04040404040404041, 0.06060606060606061, 0.08080808080808081, 0.10101010101010101, 0.12121212121212122, 0.1414141414141414, 0.16161616161616163, 0.18181818181818182  …  1.8181818181818181, 1.8383838383838385, 1.8585858585858586, 1.878787878787879, 1.898989898989899, 1.9191919191919191, 1.9393939393939394, 1.9595959595959596, 1.97979797979798, 2.0])
 u: Dict{Any, Any} with 1 entry:
-  u(t, x, y) =&gt; [1.85208 1.90094 … -2.29557 -2.48492; 1.70446 1.75273 … -2.8637…</code></pre><h2 id="Step-7:-Inspect-the-PINN&#39;s-Solution"><a class="docs-heading-anchor" href="#Step-7:-Inspect-the-PINN&#39;s-Solution">Step 7: Inspect the PINN&#39;s Solution</a><a id="Step-7:-Inspect-the-PINN&#39;s-Solution-1"></a><a class="docs-heading-anchor-permalink" href="#Step-7:-Inspect-the-PINN&#39;s-Solution" title="Permalink"></a></h2><p>Finally, we inspect the solution:</p><pre><code class="language-julia hljs">phi = discretization.phi
+  u(t, x, y) =&gt; [1.27095 1.29817 … -3.56911 -3.74229; 1.19092 1.21492 … -4.0365…</code></pre><h2 id="Step-7:-Inspect-the-PINN&#39;s-Solution"><a class="docs-heading-anchor" href="#Step-7:-Inspect-the-PINN&#39;s-Solution">Step 7: Inspect the PINN&#39;s Solution</a><a id="Step-7:-Inspect-the-PINN&#39;s-Solution-1"></a><a class="docs-heading-anchor-permalink" href="#Step-7:-Inspect-the-PINN&#39;s-Solution" title="Permalink"></a></h2><p>Finally, we inspect the solution:</p><pre><code class="language-julia hljs">phi = discretization.phi
 ts, xs, ys = [infimum(d.domain):0.1:supremum(d.domain) for d in domains]
 u_real = [analytic_sol_func(t, x, y) for t in ts for x in xs for y in ys]
 u_predict = [first(Array(phi([t, x, y], res.u))) for t in ts for x in xs for y in ys]
@@ -217,4 +157,4 @@ function plot_(res)
     return gif(anim, &quot;3pde.gif&quot;, fps = 10)
 end
 
-plot_(res)</code></pre><p><img src="https://user-images.githubusercontent.com/12683885/129949743-9471d230-c14f-4105-945f-6bc52677d40e.gif" alt="3pde"/></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../brusselator/">« Automated Efficient Solution of Nonlinear Partial Differential Equations</a><a class="docs-footer-nextpage" href="../massively_parallel_gpu/">Massively Data-Parallel ODE Solving on GPUs »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Monday 28 December 2026 01:58">Monday 28 December 2026</span>. Using Julia version 1.11.9.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+plot_(res)</code></pre><p><img src="https://user-images.githubusercontent.com/12683885/129949743-9471d230-c14f-4105-945f-6bc52677d40e.gif" alt="3pde"/></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../brusselator/">« Automated Efficient Solution of Nonlinear Partial Differential Equations</a><a class="docs-footer-nextpage" href="../massively_parallel_gpu/">Massively Data-Parallel ODE Solving on GPUs »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 29 December 2026 01:43">Tuesday 29 December 2026</span>. Using Julia version 1.11.9.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
