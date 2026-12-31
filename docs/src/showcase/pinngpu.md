@@ -28,17 +28,16 @@ using DomainSets: Interval
 # Optimization Libraries
 import Optimization as OPT
 import OptimizationOptimisers: Adam
+import Zygote
 
 # Machine Learning Libraries and Helpers
 import Lux
 import LuxCUDA
-import ComponentArrays: ComponentArray
-import MLDataDevices
-const gpud = MLDataDevices.gpu_device() # allocate a GPU device
+import CUDA
+import SymbolicIndexingInterface as SII
 
 # Standard Libraries
 import Printf
-import Random
 
 # Plotting
 import Plots
@@ -133,34 +132,52 @@ chain = Lux.Chain(
     Lux.Dense(inner, inner, Lux.σ),
     Lux.Dense(inner, 1)
 )
-ps = Lux.setup(Random.default_rng(), chain)[1]
 ```
 
-## Step 4: Place it on the GPU.
+## Step 4: Discretize the PDE via a PINN Training Strategy
 
-Just plop it on that sucker. We must ensure that our initial parameters for the neural
-network are on the GPU. If that is done, then the internal computations will all take place
-on the GPU. This is done by using the `gpud` function (i.e. the GPU
-device we created at the start) on the initial parameters, like:
+`discretize` turns the PDE into an `OptimizationProblem`. We ask for Zygote as the automatic
+differentiation backend because it can differentiate the loss when its arrays are on the GPU:
 
 ```@example pinn
-ps = ps |> ComponentArray |> gpud .|> Float64
-```
-
-## Step 5: Discretize the PDE via a PINN Training Strategy
-
-```@example pinn
-import CUDA # hide
-CUDA.reclaim() # hide
+CUDA.functional() && CUDA.reclaim() # hide
 GC.gc() # hide
 strategy = NeuralPDE.GridTraining(0.1)
-discretization = NeuralPDE.PhysicsInformedNN(
-    chain,
-    strategy,
-    init_params = ps
-)
-prob = NeuralPDE.discretize(pde_system, discretization)
+discretization = NeuralPDE.PhysicsInformedNN(chain, strategy)
+prob = NeuralPDE.discretize(pde_system, discretization; adtype = OPT.AutoZygote())
+typeof(prob.u0)
 ```
+
+## Step 5: Place it on the GPU.
+
+Just plop it on that sucker. `discretize` always builds the problem with CPU arrays, even if
+the initial parameters of the neural network are on the GPU. The training runs where the
+arrays of the problem are, so we move all of them: the neural network parameters `u0`, and
+the collocation points `xs` and quadrature weights `w` of every equation and boundary
+condition. A strategy without quadrature weights, like `GridTraining`, has `w === nothing`.
+
+```@example pinn
+# Use the GPU if there is one, and otherwise stay on the CPU
+const to_device = CUDA.functional() ? CUDA.CuArray : Array
+
+blocks = NeuralPDE.pinn_metadata(prob).blocks
+device_data = [
+    key => to_device(SII.getp(prob, key)(prob))
+        for block in blocks for key in (block.xs, block.w) if key !== nothing
+]
+prob = OPT.remake(prob; u0 = to_device(prob.u0), p = device_data)
+typeof(prob.u0)
+```
+
+The output shows that the parameters are now a `CuArray`, so the loss and its gradient are
+computed on the GPU. On a machine without a GPU it shows a `Vector`, and the page runs on the
+CPU.
+
+!!! note
+    
+    `CuArray` keeps the `Float64` numbers of the problem. `CUDA.cu` would convert them to
+    `Float32`, which is not accurate enough for the finite differences that `discretize` set
+    up for `Float64`.
 
 ## Step 6: Solve the Optimization Problem
 
@@ -174,48 +191,42 @@ res = OPT.solve(prob, Adam(0.01); callback, maxiters = 2500);
 ```
 
 We then use the `remake` function to rebuild the PDE problem to start a new
-optimization at the optimized parameters, and continue with a lower learning rate:
+optimization at the optimized parameters, and continue with a lower learning rate. The
+optimized parameters are in `res.original_sol.u`, and they are still on the GPU:
 
 ```@example pinn
-prob = OPT.remake(prob, u0 = res.u)
+prob = OPT.remake(prob, u0 = res.original_sol.u)
 res = OPT.solve(prob, Adam(0.001); callback, maxiters = 2500);
+typeof(res.original_sol.u)
 ```
 
 ## Step 7: Inspect the PINN's Solution
 
-Finally, we inspect the solution:
+Finally, we inspect the solution. Calling `res` evaluates the trained neural network and
+returns the values on the CPU:
 
 ```julia
-phi = discretization.phi
-ts, xs, ys = [infimum(d.domain):0.1:supremum(d.domain) for d in domains]
-u_real = [analytic_sol_func(t, x, y) for t in ts for x in xs for y in ys]
-u_predict = [first(Array(phi([t, x, y], res.u))) for t in ts for x in xs for y in ys]
+ts = t_min:0.05:t_max
+xs = x_min:0.1:x_max
+ys = y_min:0.1:y_max
+u_real = [analytic_sol_func(t, x, y) for t in ts, x in xs, y in ys]
+u_predict = res(ts, xs, ys; dv = u(t, x, y))
+u_error = abs.(u_predict .- u_real)
 
-function plot_(res)
+function plot_(u_predict, u_real, u_error)
     # Animate
-    anim = @animate for (i, t) in enumerate(0:0.05:t_max)
+    anim = Plots.@animate for (i, t_i) in enumerate(ts)
         @info "Animating frame $i..."
-        u_real = reshape(
-            [analytic_sol_func(t, x, y) for x in xs for y in ys],
-            (length(xs), length(ys))
-        )
-        u_predict = reshape(
-            [Array(phi([t, x, y], res.u))[1] for x in xs for y in ys],
-            length(xs), length(ys)
-        )
-        u_error = abs.(u_predict .- u_real)
-        title = @sprintf("predict, t = %.3f", t)
-        p1 = plot(xs, ys, u_predict, st = :surface, label = "", title = title)
-        title = @sprintf("real")
-        p2 = plot(xs, ys, u_real, st = :surface, label = "", title = title)
-        title = @sprintf("error")
-        p3 = plot(xs, ys, u_error, st = :contourf, label = "", title = title)
-        plot(p1, p2, p3)
+        title = Printf.@sprintf("predict, t = %.3f", t_i)
+        p1 = Plots.plot(xs, ys, u_predict[i, :, :]', st = :surface, label = "", title = title)
+        p2 = Plots.plot(xs, ys, u_real[i, :, :]', st = :surface, label = "", title = "real")
+        p3 = Plots.plot(xs, ys, u_error[i, :, :]', st = :contourf, label = "", title = "error")
+        Plots.plot(p1, p2, p3)
     end
-    return gif(anim, "3pde.gif", fps = 10)
+    return Plots.gif(anim, "3pde.gif", fps = 10)
 end
 
-plot_(res)
+plot_(u_predict, u_real, u_error)
 ```
 
 ![3pde](https://user-images.githubusercontent.com/12683885/129949743-9471d230-c14f-4105-945f-6bc52677d40e.gif)
