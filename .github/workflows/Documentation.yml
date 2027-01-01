@@ -99,8 +99,9 @@ jobs:
           export PATH="$HOME/bin:$PATH"
           # Increase S3 transfer concurrency and silence per-file progress output.
           export AWS_CONFIG_FILE="$RUNNER_TEMP/aws-s3.conf"
+          export AWS_SHARED_CREDENTIALS_FILE=/dev/null
           cat > "$AWS_CONFIG_FILE" << EOF
-          [default]
+          [profile sciml-docs-deploy]
           credential_process = bash "$GITHUB_WORKSPACE/.github/scripts/aws_oidc_credentials.sh"
           s3 =
               max_concurrent_requests = 64
@@ -108,5 +109,5 @@ jobs:
           EOF
           echo "Syncing $(find docs/build -type f | wc -l) files to s3://docs.sciml.ai"
           SECONDS=0
-          aws s3 sync --delete --only-show-errors --acl=public-read docs/build s3://docs.sciml.ai --cache-control max-age=600
+          aws --profile sciml-docs-deploy s3 sync --delete --only-show-errors --acl=public-read docs/build s3://docs.sciml.ai --cache-control max-age=600
           echo "S3 sync completed in ${SECONDS}s"
