@@ -20,7 +20,66 @@ import SymbolicIndexingInterface as SII
 import Printf
 
 # Plotting
-import Plots</code></pre><h2 id="Problem-Setup"><a class="docs-heading-anchor" href="#Problem-Setup">Problem Setup</a><a id="Problem-Setup-1"></a><a class="docs-heading-anchor-permalink" href="#Problem-Setup" title="Permalink"></a></h2><p>Let&#39;s solve the 2+1-dimensional Heat Equation. This is the PDE:</p><p class="math-container">\[∂_t u(x, y, t) = ∂^2_x u(x, y, t) + ∂^2_y u(x, y, t) \, ,\]</p><p>with the initial and boundary conditions:</p><p class="math-container">\[\begin{align*}
+import Plots</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU name (from build time).
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:71
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +avx512ifma.
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +sha.
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +vpclmulqdq.
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +avx512bf16.
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +gfni.
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +avx512bitalg.
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +avx512vnni.
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +avx512vpopcntdq.
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +clzero.
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +rdpid.
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +sse4a.
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +avx512vbmi2.
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +vaes.
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: -rtm.
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +mwaitx.
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +wbnoinvd.
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +rdpru.
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +avx512vbmi.
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +shstk.
+└ @ HostCPUFeatures ~/.julia/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56</code></pre><h2 id="Problem-Setup"><a class="docs-heading-anchor" href="#Problem-Setup">Problem Setup</a><a id="Problem-Setup-1"></a><a class="docs-heading-anchor-permalink" href="#Problem-Setup" title="Permalink"></a></h2><p>Let&#39;s solve the 2+1-dimensional Heat Equation. This is the PDE:</p><p class="math-container">\[∂_t u(x, y, t) = ∂^2_x u(x, y, t) + ∂^2_y u(x, y, t) \, ,\]</p><p>with the initial and boundary conditions:</p><p class="math-container">\[\begin{align*}
 u(x, y, 0) &amp;= e^{x+y} \cos(x + y)      \, ,\\
 u(0, y, t) &amp;= e^{y}   \cos(y + 4t)     \, ,\\
 u(2, y, t) &amp;= e^{2+y} \cos(2 + y + 4t) \, ,\\
@@ -97,7 +156,7 @@ ivs: 3-element Vector{Symbolics.Num}:
  x
  ydomain:([0.0, 0.020202020202020204, 0.04040404040404041, 0.06060606060606061, 0.08080808080808081, 0.10101010101010101, 0.12121212121212122, 0.1414141414141414, 0.16161616161616163, 0.18181818181818182  …  1.8181818181818181, 1.8383838383838385, 1.8585858585858586, 1.878787878787879, 1.898989898989899, 1.9191919191919191, 1.9393939393939394, 1.9595959595959596, 1.97979797979798, 2.0], [0.0, 0.020202020202020204, 0.04040404040404041, 0.06060606060606061, 0.08080808080808081, 0.10101010101010101, 0.12121212121212122, 0.1414141414141414, 0.16161616161616163, 0.18181818181818182  …  1.8181818181818181, 1.8383838383838385, 1.8585858585858586, 1.878787878787879, 1.898989898989899, 1.9191919191919191, 1.9393939393939394, 1.9595959595959596, 1.97979797979798, 2.0], [0.0, 0.020202020202020204, 0.04040404040404041, 0.06060606060606061, 0.08080808080808081, 0.10101010101010101, 0.12121212121212122, 0.1414141414141414, 0.16161616161616163, 0.18181818181818182  …  1.8181818181818181, 1.8383838383838385, 1.8585858585858586, 1.878787878787879, 1.898989898989899, 1.9191919191919191, 1.9393939393939394, 1.9595959595959596, 1.97979797979798, 2.0])
 u: Dict{Any, Any} with 1 entry:
-  u(t, x, y) =&gt; [1.94544 1.94261 … -2.9213 -3.10456; 1.76145 1.75758 … -3.54657…</code></pre><p>We then use the <code>remake</code> function to rebuild the PDE problem to start a new optimization at the optimized parameters, and continue with a lower learning rate. The optimized parameters are in <code>res.original_sol.u</code>, and they are still on the GPU:</p><pre><code class="language-julia hljs">prob = OPT.remake(prob, u0 = res.original_sol.u)
+  u(t, x, y) =&gt; [0.980611 0.995912 … -2.85654 -3.04198; 1.00136 1.01718 … -3.33…</code></pre><p>We then use the <code>remake</code> function to rebuild the PDE problem to start a new optimization at the optimized parameters, and continue with a lower learning rate. The optimized parameters are in <code>res.original_sol.u</code>, and they are still on the GPU:</p><pre><code class="language-julia hljs">prob = OPT.remake(prob, u0 = res.original_sol.u)
 res = OPT.solve(prob, Adam(0.001); callback, maxiters = 2500);
 typeof(res.original_sol.u)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">CUDACore.CuArray{Float64, 1, CUDACore.DeviceMemory}</code></pre><h2 id="Step-7:-Inspect-the-PINN&#39;s-Solution"><a class="docs-heading-anchor" href="#Step-7:-Inspect-the-PINN&#39;s-Solution">Step 7: Inspect the PINN&#39;s Solution</a><a id="Step-7:-Inspect-the-PINN&#39;s-Solution-1"></a><a class="docs-heading-anchor-permalink" href="#Step-7:-Inspect-the-PINN&#39;s-Solution" title="Permalink"></a></h2><p>Finally, we inspect the solution. Calling <code>res</code> evaluates the trained neural network and returns the values on the CPU:</p><pre><code class="language-julia hljs">ts = t_min:0.05:t_max
 xs = x_min:0.1:x_max
@@ -119,4 +178,4 @@ function plot_(u_predict, u_real, u_error)
     return Plots.gif(anim, &quot;3pde.gif&quot;, fps = 10)
 end
 
-plot_(u_predict, u_real, u_error)</code></pre><p><img src="https://user-images.githubusercontent.com/12683885/129949743-9471d230-c14f-4105-945f-6bc52677d40e.gif" alt="3pde"/></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../brusselator/">« Automated Efficient Solution of Nonlinear Partial Differential Equations</a><a class="docs-footer-nextpage" href="../massively_parallel_gpu/">Massively Data-Parallel ODE Solving on GPUs »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 1 January 2027 20:23">Friday 1 January 2027</span>. Using Julia version 1.11.9.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+plot_(u_predict, u_real, u_error)</code></pre><p><img src="https://user-images.githubusercontent.com/12683885/129949743-9471d230-c14f-4105-945f-6bc52677d40e.gif" alt="3pde"/></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../brusselator/">« Automated Efficient Solution of Nonlinear Partial Differential Equations</a><a class="docs-footer-nextpage" href="../massively_parallel_gpu/">Massively Data-Parallel ODE Solving on GPUs »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Saturday 2 January 2027 01:19">Saturday 2 January 2027</span>. Using Julia version 1.11.9.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
